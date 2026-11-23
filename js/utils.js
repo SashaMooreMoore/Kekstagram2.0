@@ -6,6 +6,9 @@ const AVATARS_COUNT = 6;
 const PHOTOS_COUNT  = 6;
 const PHOTOS_TOTAL  = 25;
 
+const generateCommentId = createIdGenerator();
+const generatePhotoId = createIdGenerator();
+
 
 function randomInt(min, max) {
   if (!Number.isFinite(min) || !Number.isFinite(max)) {
@@ -59,13 +62,24 @@ function isLengthValid(str, maxLength){
   return str.length <= maxLength;
 }
 
+function createIdGenerator(){
+  let lastGeneratedId = 0;
+
+  return function(){
+    lastGeneratedId += 1;
+
+    return lastGeneratedId
+  }
+}
+
+
 function commentGenerator(){
    const commentsArray = [];
    const count = randomInt(1, 20);
 
    for(let i = 0; i < count; i++){
     const commentObject = {};
-    commentObject.id = i + 1;
+    commentObject.id = generateCommentId();
     commentObject.avatar = `img/avatar-${randomInt(1, AVATARS_COUNT)}.svg`;
     commentObject.message = userComments[randomInt(0, userComments.length -1)];
     commentObject.name = userNames[randomInt(0, userNames.length -1)];
@@ -80,7 +94,7 @@ function photoObjectsGenerator(){
   const objectsArray = [];
   for(let i = 0; i < PHOTOS_TOTAL; i++){
     const photoObject = {};
-    photoObject.id = i + 1;
+    photoObject.id = generatePhotoId();
     photoObject.url = `photos/${randomInt(1, PHOTOS_COUNT)}.jpg`;
     photoObject.description = photoDescriptions[randomInt(0, photoDescriptions.length -1)];
     photoObject.likes = randomInt(15, 200);
