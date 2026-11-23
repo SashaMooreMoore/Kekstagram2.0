@@ -1,3 +1,12 @@
+import { photoDescriptions } from "./data/photo.js";
+import { userNames } from "./data/userNames.js";
+import { userComments } from "./data/comments.js";
+
+const AVATARS_COUNT = 6;
+const PHOTOS_COUNT  = 6;
+const PHOTOS_TOTAL  = 25;
+
+
 function randomInt(min, max) {
   if (!Number.isFinite(min) || !Number.isFinite(max)) {
     throw new TypeError('min и max должны быть конечными числами');
@@ -8,8 +17,8 @@ function randomInt(min, max) {
   max = Math.floor(max);
 
   // Чтобы результат был положительным целым
-  if (min < 1) {
-    throw new RangeError('min должен быть >= 1, иначе нельзя гарантировать положительное число');
+  if (min < 0) {
+    throw new RangeError('min не может быть отрицательным числом');
   }
 
   // Обратный диапазон: например, (10, 5)
@@ -49,3 +58,38 @@ function isLengthValid(str, maxLength){
 
   return str.length <= maxLength;
 }
+
+function commentGenerator(){
+   const commentsArray = [];
+   const count = randomInt(1, 20);
+
+   for(let i = 0; i < count; i++){
+    const commentObject = {};
+    commentObject.id = i + 1;
+    commentObject.avatar = `img/avatar-${randomInt(1, AVATARS_COUNT)}.svg`;
+    commentObject.message = userComments[randomInt(0, userComments.length -1)];
+    commentObject.name = userNames[randomInt(0, userNames.length -1)];
+
+    commentsArray.push(commentObject);
+   }
+
+   return commentsArray;
+}
+
+function photoObjectsGenerator(){
+  const objectsArray = [];
+  for(let i = 0; i < PHOTOS_TOTAL; i++){
+    const photoObject = {};
+    photoObject.id = i + 1;
+    photoObject.url = `photos/${randomInt(1, PHOTOS_COUNT)}.jpg`;
+    photoObject.description = photoDescriptions[randomInt(0, photoDescriptions.length -1)];
+    photoObject.likes = randomInt(15, 200);
+    photoObject.comments = commentGenerator();
+
+    objectsArray.push(photoObject);
+  }
+
+  return objectsArray;
+}
+
+export { photoObjectsGenerator }
