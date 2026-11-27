@@ -106,4 +106,4 @@ function photoObjectsGenerator(){
   return objectsArray;
 }
 
-export { photoObjectsGenerator }
+export { photoObjectsGenerator, randomInt }
