@@ -90,12 +90,12 @@ function commentGenerator(){
    return commentsArray;
 }
 
-function photoObjectsGenerator(){
+function getPictures(){
   const objectsArray = [];
   for(let i = 0; i < PHOTOS_TOTAL; i++){
     const photoObject = {};
     photoObject.id = generatePhotoId();
-    photoObject.url = `photos/${randomInt(1, PHOTOS_COUNT)}.jpg`;
+    photoObject.url = `photos/${i + 1}.jpg`;
     photoObject.description = photoDescriptions[randomInt(0, photoDescriptions.length -1)];
     photoObject.likes = randomInt(15, 200);
     photoObject.comments = commentGenerator();
@@ -106,4 +106,4 @@ function photoObjectsGenerator(){
   return objectsArray;
 }
 
-export { photoObjectsGenerator, randomInt }
+export { getPictures, randomInt }
