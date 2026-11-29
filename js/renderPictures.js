@@ -8,7 +8,7 @@ function renderPictures(arr){
   const template = templateFragment.querySelector('.picture');
   const fragment = document.createDocumentFragment();
 
-  arr.slice(0, arr.length).forEach((photoData) => {
+  arr.slice(0, 25).forEach((photoData) => {
 
     const photo = template.cloneNode(true);
     photo.querySelector('.picture__img').src = photoData.url;
