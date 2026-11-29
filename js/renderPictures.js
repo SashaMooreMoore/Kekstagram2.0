@@ -1,25 +1,25 @@
-import { randomInt } from "./utils.js";
+// import { randomInt } from "./utils.js";
 
-const renderPicture = function(arr){
+function renderPictures(arr){
   const templateFragment = document.querySelector('#picture').content;
+  const picturesContainer = document.querySelector('.pictures');
+  if(!templateFragment || !picturesContainer) return;
+
   const template = templateFragment.querySelector('.picture');
   const fragment = document.createDocumentFragment();
-  const picturesContainer = document.querySelector('.pictures');
 
-  for (let i = 0; i < 25; i++){
-
-    // console.log(arr[i].comments.length)
+  arr.slice(0, arr.length).forEach((photoData) => {
 
     const photo = template.cloneNode(true);
-    photo.querySelector('.picture__img').src = arr[i].url;
-    photo.querySelector('.picture__likes').textContent = arr[i].likes;
-    photo.querySelector('.picture__comments').textContent = arr[i].comments.length;
+    photo.querySelector('.picture__img').src = photoData.url;
+    photo.querySelector('.picture__likes').textContent = photoData.likes ?? '';
+    photo.querySelector('.picture__comments').textContent = (photoData.comments ?? []).length;
 
     fragment.appendChild(photo);
-    picturesContainer.appendChild(fragment);
+  })
 
-  }
+  picturesContainer.appendChild(fragment);
 }
 
 
-export { renderPicture }
+export { renderPictures }
