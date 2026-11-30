@@ -1,4 +1,4 @@
-// import { randomInt } from "./utils.js";
+import { renderBigPicture } from "./render-big-picture.js";
 
 function renderPictures(arr){
   const templateFragment = document.querySelector('#picture').content;
@@ -11,6 +11,7 @@ function renderPictures(arr){
   arr.slice(0, 25).forEach((photoData) => {
 
     const photo = template.cloneNode(true);
+    photo.dataset.id = photoData.id;
     photo.querySelector('.picture__img').src = photoData.url;
     photo.querySelector('.picture__likes').textContent = photoData.likes ?? '';
     photo.querySelector('.picture__comments').textContent = (photoData.comments ?? []).length;
@@ -19,6 +20,7 @@ function renderPictures(arr){
   })
 
   picturesContainer.appendChild(fragment);
+  renderBigPicture(arr, picturesContainer);
 }
 
 

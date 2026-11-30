@@ -1,5 +1,5 @@
 import { getPictures } from "./utils.js";
-import { renderPictures } from "./renderPictures.js"
+import { renderPictures } from "./render-pictures.js"
 
 
 renderPictures(getPictures());
